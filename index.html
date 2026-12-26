@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEDDINGSTORY DIGITAL — Undangan Pernikahan Digital</title>
+<meta name="description" content="Undangan pernikahan digital tema adat Nusantara. Mulai Rp15.000, lengkap dengan countdown, Google Maps, RSVP, buku tamu, amplop digital, dan musik latar.">
+<style>
+:root{
+  --cokelat:#5b3a29; --emas:#c9a227; --krem:#fbf6ee; --teks:#2b211b; --muted:#7a6a5f;
+  --radius:20px; --shadow:0 18px 45px rgba(91,58,41,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--teks);background:var(--krem)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin:0 auto}
+header{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid #eadfce}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+.logo{font-weight:700;letter-spacing:.08em;font-size:15px}
+.logo span{color:var(--emas)}
+.menu{display:flex;gap:18px;font-family:Arial,sans-serif;font-size:14px}
+.btn{display:inline-block;background:var(--cokelat);color:#fff;padding:13px 22px;border-radius:999px;font-family:Arial,sans-serif;font-weight:700;border:0;cursor:pointer}
+.btn.emas{background:var(--emas);color:#2b211b}
+.btn.garis{background:transparent;color:var(--cokelat);border:1px solid var(--cokelat)}
+.hero{padding:72px 0 56px;text-align:center;background:radial-gradient(circle at 50% 0,#fff3d6,transparent 55%)}
+.eyebrow{font-family:Arial,sans-serif;letter-spacing:.28em;font-size:12px;color:var(--emas);text-transform:uppercase}
+h1{font-size:clamp(38px,8vw,72px);line-height:1.05;margin:16px 0}
+h1 em{color:var(--cokelat)}
+.hero p{font-family:Arial,sans-serif;color:var(--muted);max-width:640px;margin:0 auto 28px;line-height:1.7}
+.harga-mulai{font-family:Arial,sans-serif;font-weight:700;color:var(--cokelat);margin-bottom:22px}
+section{padding:56px 0}
+.judul{text-align:center;margin-bottom:30px}
+.judul h2{font-size:clamp(28px,5vw,42px);margin:8px 0}
+.judul p{font-family:Arial,sans-serif;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.kartu{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid #f0e4d2}
+.preview{aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;position:relative}
+.preview:before{content:"";position:absolute;inset:14px;border:1px solid currentColor;opacity:.35;border-radius:14px}
+.preview small{font-family:Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:11px}
+.preview h3{font-size:34px;margin:14px 0 6px;font-weight:500}
+.preview .motif{font-family:Arial,sans-serif;font-size:13px;opacity:.85}
+.isi-kartu{padding:18px;font-family:Arial,sans-serif}
+.isi-kartu h4{margin:0 0 6px;font-family:Georgia,serif;font-size:20px}
+.isi-kartu p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.aksi{display:flex;gap:10px}
+.aksi .btn{flex:1;text-align:center;padding:11px 10px;font-size:14px}
+.fitur{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;font-family:Arial,sans-serif}
+.fitur div{background:#fff;border:1px solid #f0e4d2;border-radius:16px;padding:20px}
+.fitur b{display:block;margin-bottom:8px;font-family:Georgia,serif;font-size:18px}
+.fitur span{color:var(--muted);font-size:14px;line-height:1.6}
+.paket{text-align:center}
+.paket .harga{font-size:38px;color:var(--cokelat);margin:10px 0}
+.paket ul{list-style:none;padding:0;font-family:Arial,sans-serif;color:var(--muted);line-height:2}
+footer{background:var(--cokelat);color:#f7ead7;padding:42px 0;text-align:center;font-family:Arial,sans-serif}
+.filter{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:28px;font-family:Arial,sans-serif}
+.filter button{border:1px solid var(--cokelat);background:#fff;color:var(--cokelat);padding:9px 16px;border-radius:999px;cursor:pointer}
+.filter button.aktif{background:var(--cokelat);color:#fff}
+dialog{border:0;border-radius:22px;padding:0;width:min(430px,92vw);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(43,33,27,.55)}
+.modal-isi{padding:24px;font-family:Arial,sans-serif}
+.modal-isi h3{font-family:Georgia,serif;font-size:28px;margin:0 0 8px}
+@media(max-width:640px){.menu{display:none}.hero{padding-top:48px}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#atas">WEDDINGSTORY <span>DIGITAL</span></a>
+    <nav class="menu"><a href="#katalog">Tema</a><a href="#fitur">Fitur</a><a href="#harga">Harga</a></nav>
+    <a class="btn emas" href="#katalog">Lihat Tema</a>
+  </div>
+</header>
+<main id="atas">
+  <section class="hero"><div class="wrap">
+    <div class="eyebrow">Undangan Pernikahan Digital</div>
+    <h1>Cerita cintamu,<br><em>dalam balutan adat Nusantara</em></h1>
+    <p>Pilih tema adat favoritmu, isi data pengantin, dan bagikan satu link undangan elegan ke semua tamu. Lengkap dengan countdown, Google Maps, RSVP, buku tamu, amplop digital, dan musik latar.</p>
+    <div class="harga-mulai">Mulai Rp15.000 saja</div>
+    <a class="btn" href="#katalog">Pilih Tema Adat</a>
+    <a class="btn garis" href="#harga">Lihat Harga</a>
+  </div></section>
+
+  <section id="katalog"><div class="wrap">
+    <div class="judul"><div class="eyebrow">Katalog Tema</div><h2>10 Tema Adat Pertama</h2>
+    <p>Klik Preview untuk melihat contohnya, lalu Pilih Tema untuk mulai memesan. Harga mulai Rp15.000.</p></div>
+    <div class="filter" id="filter"></div>
+    <div class="grid" id="grid-tema"></div>
+  </div></section>
+
+  <section id="fitur"><div class="wrap">
+    <div class="judul"><div class="eyebrow">Fitur Lengkap</div><h2>Semua yang Tamu Butuhkan</h2></div>
+    <div class="fitur">
+      <div><b>Countdown</b><span>Hitung mundur menuju hari bahagia kalian.</span></div>
+      <div><b>Google Maps</b><span>Tamu tinggal klik untuk petunjuk lokasi akad dan resepsi.</span></div>
+      <div><b>RSVP</b><span>Konfirmasi kehadiran tamu tercatat otomatis.</span></div>
+      <div><b>Buku Tamu</b><span>Ucapan dan doa dari tamu tampil di undangan.</span></div>
+      <div><b>Amplop Digital</b><span>Transfer bank dan e-wallet langsung dari undangan.</span></div>
+      <div><b>Musik Latar</b><span>Lagu romantis pilihan kalian mengiringi undangan.</span></div>
+    </div>
+  </div></section>
+
+  <section id="harga"><div class="wrap">
+    <div class="judul"><div class="eyebrow">Harga Peluncuran</div><h2>Mulai Rp15.000 Saja</h2>
+    <p>Semua paket mendapat fitur lengkap. Bedanya masa aktif dan jumlah foto galeri.</p></div>
+    <div class="grid" id="grid-paket"></div>
+  </div></section>
+</main>
+<footer><div class="wrap"><p><strong>WEDDINGSTORY DIGITAL</strong></p><p>Undangan pernikahan digital tema adat Nusantara.</p></div></footer>
+<dialog id="modal-preview"><div class="modal-isi" id="modal-isi"></div></dialog>
+<script>
+// Data contoh 10 tema adat tahap 2.
+// Nanti pada tahap 4 data ini dipindah ke database Supabase.
+const TEMA_ADAT = [
+  { slug: "jawa-klasik", nama: "Jawa Klasik", daerah: "Jawa", warna: ["#5b3a29", "#c9a227", "#f7ead7"], motif: "Batik & ukiran", salam: "Assalamu'alaikum Warahmatullahi Wabarakatuh" },
+  { slug: "sunda", nama: "Sunda", daerah: "Sunda", warna: ["#3f6b4f", "#d9b26a", "#f2f5e9"], motif: "Bambu & bunga", salam: "Assalamu'alaikum Warahmatullahi Wabarakatuh" },
+  { slug: "minangkabau", nama: "Minangkabau", daerah: "Minangkabau", warna: ["#7a1f1f", "#1d1d1d", "#f3d27a"], motif: "Songket & rumah gadang", salam: "Assalamu'alaikum Warahmatullahi Wabarakatuh" },
+  { slug: "batak", nama: "Batak", daerah: "Batak", warna: ["#8c2b23", "#201713", "#f6efe6"], motif: "Ulos", salam: "Horas, Assalamu'alaikum Warahmatullahi Wabarakatuh" },
+  { slug: "bugis-makassar", nama: "Bugis-Makassar", daerah: "Sulawesi Selatan", warna: ["#14532d", "#c9a227", "#eef6ee"], motif: "Sarung sutra", salam: "Assalamu'alaikum Warahmatullahi Wabarakatuh" },
+  { slug: "bali", nama: "Bali", daerah: "Bali", warna: ["#8a6d2f", "#ffffff", "#fdf6ec"], motif: "Kamboja & ukiran", salam: "Om Swastiastu" },
+  { slug: "melayu", nama: "Melayu", daerah: "Melayu", warna: ["#065f46", "#d4af37", "#ecfdf5"], motif: "Songket Melayu", salam: "Assalamu'alaikum Warahmatullahi Wabarakatuh" },
+  { slug: "betawi", nama: "Betawi", daerah: "Jakarta", warna: ["#b45309", "#0e7490", "#fff7ed"], motif: "Gigi balang", salam: "Assalamu'alaikum Warahmatullahi Wabarakatuh" },
+  { slug: "dayak", nama: "Dayak", daerah: "Kalimantan", warna: ["#6b3410", "#b91c1c", "#faf3e3"], motif: "Ukiran Dayak", salam: "Assalamu'alaikum Warahmatullahi Wabarakatuh" },
+  { slug: "aceh", nama: "Aceh", daerah: "Aceh", warna: ["#991b1b", "#d4af37", "#fffbeb"], motif: "Pintu Aceh", salam: "Assalamu'alaikum Warahmatullahi Wabarakatuh" }
+];
+
+const PAKET_HARGA = [
+  { nama: "Basic", harga: 15000, bulan: 3, foto: 5 },
+  { nama: "Premium", harga: 29000, bulan: 6, foto: 10 },
+  { nama: "Exclusive", harga: 49000, bulan: 12, foto: 20 }
+];
+
+function formatRupiah(angka) {
+  return "Rp" + angka.toLocaleString("id-ID");
+}
+
+const grid=document.getElementById("grid-tema"),filterBox=document.getElementById("filter"),modal=document.getElementById("modal-preview"),modalIsi=document.getElementById("modal-isi");
+const daerahList=["Semua"].concat([...new Set(TEMA_ADAT.map(t=>t.daerah))]);
+function kartuTema(tema){return `<article class="kartu" id="${tema.slug}"><div class="preview" style="background:${tema.warna[2]};color:${tema.warna[0]}"><small>The Wedding Of</small><h3>Andi &amp; Sinta</h3><div class="motif">${tema.motif}</div></div><div class="isi-kartu"><h4>${tema.nama}</h4><p>Tema adat ${tema.daerah} · mulai ${formatRupiah(15000)}</p><div class="aksi"><button class="btn garis" onclick="previewTema('${tema.slug}')">Preview</button><button class="btn" onclick="pilihTema('${tema.slug}')">Pilih Tema</button></div></div></article>`;}
+function tampilkan(d){grid.innerHTML=(d==="Semua"?TEMA_ADAT:TEMA_ADAT.filter(t=>t.daerah===d)).map(kartuTema).join("");}
+daerahList.forEach(function(d,i){const b=document.createElement("button");b.textContent=d;if(i===0)b.className="aktif";b.onclick=function(){filterBox.querySelectorAll("button").forEach(x=>x.classList.remove("aktif"));b.classList.add("aktif");tampilkan(d);};filterBox.appendChild(b);});
+function previewTema(slug){const t=TEMA_ADAT.find(x=>x.slug===slug);modalIsi.innerHTML=`<div class="preview" style="background:${t.warna[2]};color:${t.warna[0]};border-radius:16px;margin-bottom:18px"><small>${t.salam}</small><h3>Andi &amp; Sinta</h3><div class="motif">${t.motif}</div></div><h3>Tema ${t.nama}</h3><p>Contoh sampul undangan tema adat ${t.daerah}. Isi lengkapnya nanti berisi countdown, Google Maps, RSVP, buku tamu, amplop digital, dan musik latar.</p><div class="aksi"><button class="btn garis" onclick="modal.close()">Tutup</button><button class="btn" onclick="pilihTema('${t.slug}')">Pilih Tema Ini</button></div>`;modal.showModal();}
+function pilihTema(slug){const t=TEMA_ADAT.find(x=>x.slug===slug);modalIsi.innerHTML=`<h3>Tema ${t.nama} dipilih</h3><p>Formulir pemesanan dibuat pada tahap 5. Untuk sekarang, pilihan temamu tercatat sebagai contoh alur katalog tahap 2.</p><div class="aksi"><button class="btn" onclick="modal.close()">Mengerti</button></div>`;if(!modal.open)modal.showModal();}
+tampilkan("Semua");
+const gridPaket=document.getElementById("grid-paket");
+PAKET_HARGA.forEach(function(p){gridPaket.innerHTML+=`<article class="kartu paket"><div class="isi-kartu"><h4>${p.nama}</h4><div class="harga">${formatRupiah(p.harga)}</div><ul><li>Masa aktif ${p.bulan} bulan</li><li>Galeri ${p.foto} foto</li><li>Semua fitur lengkap</li><li>Link undangan unik</li></ul><a class="btn emas" href="#katalog">Pilih Tema</a></div></article>`;});
+</script>
+</body>
+</html>
